@@ -1,0 +1,55 @@
+Il·lustracions de Zero (direcció d'art A, vectorial càlid).
+Generades amb Canva (IA) a partir d'una sola imatge de referència d'estil: el mapa de la galàxia.
+Originals i disseny "Recursos gràfics de Zero" a la carpeta de Canva "Zero · Mates a l'espai".
+Fons (bg-*.webp): 1920x1080. Personatges i objectes (zero-*, amic-*, item-*): fons transparent.
+Els Numerets NO són imatges: es dibuixen amb codi seguint numerets-concepte-1280.webp.
+Balances (Forja i Mercadal): balanca-*.webp i item-pes.webp surten de dues il·lustracions (pàgines «forja-balanca» i «forja-pes»
+del disseny de recursos), exportades amb fons transparent i retallades amb scripts/art/talla-balanca.py.
+Diners del Mercadal: moneda-*.webp i bitllet-*.webp no porten número (el posa el codi); amb safata.webp i etiqueta.webp surten de
+les pàgines «mercadal-diners» i «mercadal-safata» del disseny de recursos, retallades amb scripts/art/talla-mercat.py.
+Poble d'Hortalia (poble/hortalia/*.webp): edificis, peces i fons de la maqueta (docs/maqueta-poble/), retallats de les pàgines de Canva
+de la maqueta (fins a la 74) amb scripts/art/talla-poble.py i les ordres de scripts/art/poble-hortalia.json. Les mides i els punts de gir són a docs/maqueta-poble/art/peces.json;
+src/content/poble-hortalia-peces.ts se'n genera amb scripts/art/peces-ts.mjs (no s'edita a mà).
+Nivell 2 dels edificis, habitants, camí de cinc parades, amics, gràcies (portes obertes, pomes…), adorns i focs: pàgines 78 a 83 del
+disseny de Canva «Recursos gràfics de Zero», retallades amb el mateix scripts/art/talla-poble.py. Els originals són a
+art-font/poble/hortalia/ (fora de git). Es comprova que res no trepitgi res amb scripts/art/comprova-poble.py.
+La granota surt de la pàgina 85 (la 84 només va servir de referència); els ànecs, la marieta i els vidres oberts de l'hivernacle de
+nivell 3, de la 86; i l'interior del cobert buit, de la 87. La pàgina 75 (en Pip retallat net) és d'abans dels amics nous i ja no es
+fa servir; la 89 i la 90 són esbossos dels amics: no n'hi ha res a l'app.
+Procés de retall: 1) es baixa la pàgina de Canva a art-font/poble/hortalia/; 2) s'apunta la peça a scripts/art/poble-hortalia.json;
+3) `python scripts/art/talla-poble.py scripts/art/poble-hortalia.json art-font/poble/hortalia node_modules/.tmp/poble-art`;
+4) `compara-poble.py` (res del que ja hi era ha canviat) i `comprova-poble.py` (res no queda flotant); 5) mirat i copiat a
+public/art/poble/hortalia/ i docs/maqueta-poble/art/; 6) `node scripts/art/peces-ts.mjs docs/maqueta-poble/art/peces.json
+src/content/poble-hortalia-peces.ts`.
+El cel del panorama arriba fins a l'última columna de la dreta (opció `dreta` de `cel_net`, a talla-poble.py): sense, hi queda una ratlla clara.
+Al voltant de cada edifici Canva repinta una mica el que ja hi havia, i el retall s'ho pot emportar (les pedres del solar del darrere damunt de
+la teulada, la teulada del galliner a sota d'una bardissa): es treu amb `treu` a poble-hortalia.json, i comprova-poble.py avisa si en queden restes.
+El cobert sense tractor (tractor-1/2/3-buit, damunt de tractor, tractor-2 i tractor-3) surt del mateix cobert repintat buit amb Canva i del mateix retallador.
+El tractor del viatge (tractor-viatge-n1/n2/n3-1 i -2, un per cada nivell del cobert, amb dos passos de roda) ve de la pàgina 88 del
+disseny «Recursos gràfics de Zero» (poble-hortalia-tractor-viatge-n1-n2-n3); el mateix vist de darrere, per a quan puja dret (tractor-viatge-n1/n2/n3-d1 i -d2), de la pàgina 93 (poble-hortalia-tractor-viatge-darrere-n1-n2-n3); i vist de cara, per a quan surt girant del cobert (tractor-viatge-n1/n2/n3-c1 i -c2), de la pàgina 94 (poble-hortalia-tractor-viatge-cara-n1-n2-n3). La tanca (tanca-cobert) i les mates (bardissa-cami) de davant de la sortida són trossos del panorama.
+El fons amb les coses petites (panorama, horitzo, cel, vent-*, i els trossos tanca-cobert i bardissa-cami): als dibuixos de sempre només s'hi ha canviat l'espantaocells, l'hort, les cols, les tanques
+i les flors de baix i el cofre del final del camí. Els dibuixos nous són a art-font/poble/hortalia/prop/ (fora de git). Els quatre primers (camps-a, poble-a, cami-a i cami-cofre-a, el del
+cofre tancat sobre el cel net) són a la pàgina 101 del disseny de Canva «Recursos gràfics de Zero» i a la pàgina 1 de «Recursos gràfics de Zero 2»; els
+tres del vent (camps-vent, poble-vent i cami-vent) i les banderoles (poble-banderoles), a la pàgina 2 d'aquest segon disseny. scripts/art/apedaca-poble.py en posa els trossos als de sempre i
+escriu camps-petit, poble-petit i cami-petit (amb -cel i -vent), que només fan servir el panorama i el fons. Els de sempre (camps2p, buit, cami5p…) no es toquen: molts retalls es fan contra ells.
+Les cols petites (cols-petites-zoom; les del fons, a l'esquerra de l'espantaocells, cols-fons-zoom) i el cofre obert (cofre-obert-zoom) són a la pàgina 4 de «Recursos gràfics
+de Zero 2», cada un amb la seva base (cols-zoom i cofre-tancat-zoom: trossos del fons ampliats ×3 i ×8, que apedaca-poble.py torna a la seva mida). El cami-cofre-obert de la pàgina 2 i les cols amb vent de la 4 no es fan servir.
+El cofre obert (cofre-obert; el tancat és pintat al panorama) i les dues banderoles (adorn-banderoles-a i -b, penjades de dos pals) surten d'aquests dibuixos nous. El cofre obert d'abans era a la pàgina 95 del primer disseny.
+La cistella de la collita (cistella, plena de verdures, i cistella-buida) és de la pàgina 3 de «Recursos gràfics de Zero 2», on al damunt hi ha la base (els camps ampliats): originals
+cistella-plena-zoom.png, cistella-buida-zoom.png i camps-a-zoom.png, també a prop/. scripts/art/talla-cistella.py les treu del prat, amb la mateixa ombra totes dues, i les desa a cistelles-net.png.
+Els set amics que passegen pel poble (amic, en Pip; bufi, pom, tito, garba, pisto i bresca), cada un amb quatre peces: -1 dret, -2 el pas,
+-3 el pas de l'altra cama i -s saludant de cara. Surten de les pàgines 98 (dret i el pas) i 99 (l'altra cama i saludant) del disseny «Recursos gràfics
+de Zero», pintats dins de l'escena (originals: art-font/amics/poble-nous-a1…a4.png i poble-nous-b1…b4.png). scripts/art/talla-amics-2.py els treu del fons
+i en fa els fulls amics-nous-net-c/d/e/f.png, i talla-poble.py els retalla pels peus, amb la seva ombra. Les peces dels sis amics d'abans ja no hi són.
+La Garba saludant (garba-s), amb el braç ben amunt i la bala a terra, és de la pàgina 100 (poble-hortalia-amics-2026-12-25-b5-garba-saluda-bra-enlaire; original: art-font/amics/poble-nous-b5.png; full amics-nous-net-g.png).
+Edificis dins de la rodona del seu solar: Canva tornava a pintar la rodona allà on posava cada edifici i el retall en duia només un tros, que no casava amb la rodona del solar del fons (es veien dues vores de pedres). Ara el graner, el pou i els ruscos porten el pati sencer del dibuix original (tapa del tot la rodona del solar). Al molí (nivells 1 i 3) Canva li va repintar el terra amb una sola rodona i el molí a dins (pàgines 76 i 77 del disseny de recursos; originals moli3-rodona.png i moli1-rodona.png); l'eina el retalla i posa gespa damunt de la rodona del solar. El graner gran va 36 px a la dreta perquè no trepitgi el molí. De les aspes es treuen els trossos de paret que hi havia deixat el retall. Parteix sempre de les peces d'abans (raw/abans-solars) i dels dibuixos vuit-n1.png i n3-darrere.png.
+i els ruscos-3 s'han centrat al solar del poble buit. El molí-3 porta una rodona més gran feta amb la d'un solar de davant del mateix dibuix.
+
+Retrats dels amics (amic-<id>.webp, 360 px d'alt, fons transparent; 25/12/2026): els vuit amfitrions (pip, nuri, bop, lua, tix, momo, zuri, kiki),
+l'Ombri i els sis amics nous d'Hortalia (bufi, pom, tito, garba, pisto, bresca) surten de quatre fulls fets amb Canva a partir del full d'estil
+(pàgina 96, «amics-full-estil-1») i posats sense fons a la pàgina 97 («amics-retrats-nets-1»). Els retalla scripts/art/talla-retrats.py
+(original a art-font/amics/retrats-nets-1.png). Els sis vells conserven color i ulls, perquè hi han jocs que hi classifiquen.
+
+Peça de trencaclosques dels amics (peca.webp, plena i daurada; peca-buida.webp, el forat; 240 px d'alt): un sol dibuix de Canva amb les dues,
+sense fons (pàgina 98 del disseny de recursos; original a art-font/amics/peca-1.png).
+
