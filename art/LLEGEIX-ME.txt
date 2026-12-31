@@ -1,0 +1,130 @@
+Il·lustracions de Zero (direcció d'art A, vectorial càlid).
+Generades amb Canva (IA) a partir d'una sola imatge de referència d'estil: el mapa de la galàxia.
+Originals i disseny "Recursos gràfics de Zero" a la carpeta de Canva "Zero · Mates a l'espai".
+Fons (bg-*.webp): 1920x1080. Personatges i objectes (zero-*, amic-*, item-*): fons transparent.
+Els Numerets NO són imatges: es dibuixen amb codi seguint numerets-concepte-1280.webp.
+Balances (Forja i Mercadal): balanca-*.webp i item-pes.webp surten de dues il·lustracions (pàgines «forja-balanca» i «forja-pes»
+del disseny de recursos), exportades amb fons transparent i retallades amb scripts/art/talla-balanca.py.
+Diners del Mercadal: moneda-*.webp i bitllet-*.webp no porten número (el posa el codi); amb safata.webp i etiqueta.webp surten de
+les pàgines «mercadal-diners» i «mercadal-safata» del disseny de recursos, retallades amb scripts/art/talla-mercat.py.
+Poble d'Hortalia (poble/hortalia/*.webp): edificis, peces i fons de la maqueta (docs/maqueta-poble/), retallats de les pàgines de Canva
+de la maqueta (fins a la 74) amb scripts/art/talla-poble.py i les ordres de scripts/art/poble-hortalia.json. Les mides i els punts de gir són a docs/maqueta-poble/art/peces.json;
+src/content/poble-hortalia-peces.ts se'n genera amb scripts/art/peces-ts.mjs (no s'edita a mà).
+Nivell 2 dels edificis, habitants, camí de cinc parades, amics, gràcies (portes obertes, pomes…), adorns i focs: pàgines 78 a 83 del
+disseny de Canva «Recursos gràfics de Zero», retallades amb el mateix scripts/art/talla-poble.py. Els originals són a
+art-font/poble/hortalia/ (fora de git). Es comprova que res no trepitgi res amb scripts/art/comprova-poble.py.
+La granota surt de la pàgina 85 (la 84 només va servir de referència); els ànecs, la marieta i els vidres oberts de l'hivernacle de
+nivell 3, de la 86; i l'interior del cobert buit, de la 87. La pàgina 75 (en Pip retallat net) és d'abans dels amics nous i ja no es
+fa servir; la 89 i la 90 són esbossos dels amics: no n'hi ha res a l'app.
+Procés de retall: 1) es baixa la pàgina de Canva a art-font/poble/hortalia/; 2) s'apunta la peça a scripts/art/poble-hortalia.json;
+3) `python scripts/art/talla-poble.py scripts/art/poble-hortalia.json art-font/poble/hortalia node_modules/.tmp/poble-art`;
+4) `compara-poble.py` (res del que ja hi era ha canviat) i `comprova-poble.py` (res no queda flotant); 5) mirat i copiat a
+public/art/poble/hortalia/ i docs/maqueta-poble/art/; 6) `node scripts/art/peces-ts.mjs docs/maqueta-poble/art/peces.json
+src/content/poble-hortalia-peces.ts`.
+Per a un altre poble, les mateixes eines amb el seu lloc (sense dir-lo, Hortalia): originals a art-font/poble/<lloc>/ i ordres a scripts/art/poble-<lloc>.json;
+`talla-amics.py`, `talla-amics-2.py` i `talla-retrats.py` amb `--lloc <lloc>` (la seva taula dins del fitxer; els fulls, a art-font/amics/ amb el lloc al davant:
+<lloc>-retrats-nets-1.png, <lloc>-poble-nous-a1.png…); `comprova-poble.py --poble <lloc>` (la seva fitxa a FITXES, al capdamunt); `peces-ts.mjs` treu el planeta del nom
+del fitxer que escriu (poble-<lloc>-peces.ts); i `npm run poble -- --lloc <lloc>` i `npm run amics -- --lloc <lloc>` (sense lloc, tots els pobles; la fitxa de les mides, a FITXES de
+scripts/verify-poble.ts). `LLOC=<lloc> npm run sim` en fa les taules del ritme.
+El cel del panorama arriba fins a l'última columna de la dreta (opció `dreta` de `cel_net`, a talla-poble.py): sense, hi queda una ratlla clara.
+Al voltant de cada edifici Canva repinta una mica el que ja hi havia, i el retall s'ho pot emportar (les pedres del solar del darrere damunt de
+la teulada, la teulada del galliner a sota d'una bardissa): es treu amb `treu` a poble-hortalia.json, i comprova-poble.py avisa si en queden restes.
+El cobert sense tractor (tractor-1/2/3-buit, damunt de tractor, tractor-2 i tractor-3) surt del mateix cobert repintat buit amb Canva i del mateix retallador.
+El tractor del viatge (tractor-viatge-n1/n2/n3-1 i -2, un per cada nivell del cobert, amb dos passos de roda) ve de la pàgina 88 del
+disseny «Recursos gràfics de Zero» (poble-hortalia-tractor-viatge-n1-n2-n3); el mateix vist de darrere, per a quan puja dret (tractor-viatge-n1/n2/n3-d1 i -d2), de la pàgina 93 (poble-hortalia-tractor-viatge-darrere-n1-n2-n3); i vist de cara, per a quan surt girant del cobert (tractor-viatge-n1/n2/n3-c1 i -c2), de la pàgina 94 (poble-hortalia-tractor-viatge-cara-n1-n2-n3). La tanca (tanca-cobert) i les mates (bardissa-cami) de davant de la sortida són trossos del panorama.
+El fons amb les coses petites (panorama, horitzo, cel, vent-*, i els trossos tanca-cobert i bardissa-cami): als dibuixos de sempre només s'hi ha canviat l'espantaocells, l'hort, les cols, les tanques
+i les flors de baix i el cofre del final del camí. Els dibuixos nous són a art-font/poble/hortalia/prop/ (fora de git). Els quatre primers (camps-a, poble-a, cami-a i cami-cofre-a, el del
+cofre tancat sobre el cel net) són a la pàgina 101 del disseny de Canva «Recursos gràfics de Zero» i a la pàgina 1 de «Recursos gràfics de Zero 2»; els
+tres del vent (camps-vent, poble-vent i cami-vent) i les banderoles (poble-banderoles), a la pàgina 2 d'aquest segon disseny. scripts/art/apedaca-poble.py en posa els trossos als de sempre i
+escriu camps-petit, poble-petit i cami-petit (amb -cel i -vent), que només fan servir el panorama i el fons. Els de sempre (camps2p, buit, cami5p…) no es toquen: molts retalls es fan contra ells.
+Les cols petites (cols-petites-zoom; les del fons, a l'esquerra de l'espantaocells, cols-fons-zoom) i el cofre obert (cofre-obert-zoom) són a la pàgina 4 de «Recursos gràfics
+de Zero 2», cada un amb la seva base (cols-zoom i cofre-tancat-zoom: trossos del fons ampliats ×3 i ×8, que apedaca-poble.py torna a la seva mida). El cami-cofre-obert de la pàgina 2 i les cols amb vent de la 4 no es fan servir.
+El cofre obert (cofre-obert; el tancat és pintat al panorama) i les dues banderoles (adorn-banderoles-a i -b, penjades de dos pals) surten d'aquests dibuixos nous. El cofre obert d'abans era a la pàgina 95 del primer disseny.
+La cistella de la collita (cistella, plena de verdures, i cistella-buida) és de la pàgina 3 de «Recursos gràfics de Zero 2», on al damunt hi ha la base (els camps ampliats): originals
+cistella-plena-zoom.png, cistella-buida-zoom.png i camps-a-zoom.png, també a prop/. scripts/art/talla-cistella.py les treu del prat, amb la mateixa ombra totes dues, i les desa a cistelles-net.png.
+Els set amics que passegen pel poble (amic, en Pip; bufi, pom, tito, garba, pisto i bresca), cada un amb quatre peces: -1 dret, -2 el pas,
+-3 el pas de l'altra cama i -s saludant de cara. Surten de les pàgines 98 (dret i el pas) i 99 (l'altra cama i saludant) del disseny «Recursos gràfics
+de Zero», pintats dins de l'escena (originals: art-font/amics/poble-nous-a1…a4.png i poble-nous-b1…b4.png). scripts/art/talla-amics-2.py els treu del fons
+i en fa els fulls amics-nous-net-c/d/e/f.png, i talla-poble.py els retalla pels peus, amb la seva ombra. Les peces dels sis amics d'abans ja no hi són.
+La Garba saludant (garba-s), amb el braç ben amunt i la bala a terra, és de la pàgina 100 (poble-hortalia-amics-2026-12-25-b5-garba-saluda-bra-enlaire; original: art-font/amics/poble-nous-b5.png; full amics-nous-net-g.png).
+Edificis dins de la rodona del seu solar: Canva tornava a pintar la rodona allà on posava cada edifici i el retall en duia només un tros, que no casava amb la rodona del solar del fons (es veien dues vores de pedres). Ara el graner, el pou i els ruscos porten el pati sencer del dibuix original (tapa del tot la rodona del solar). Al molí (nivells 1 i 3) Canva li va repintar el terra amb una sola rodona i el molí a dins (pàgines 76 i 77 del disseny de recursos; originals moli3-rodona.png i moli1-rodona.png); l'eina el retalla i posa gespa damunt de la rodona del solar. El graner gran va 36 px a la dreta perquè no trepitgi el molí. De les aspes es treuen els trossos de paret que hi havia deixat el retall. Parteix sempre de les peces d'abans (raw/abans-solars) i dels dibuixos vuit-n1.png i n3-darrere.png.
+i els ruscos-3 s'han centrat al solar del poble buit. El molí-3 porta una rodona més gran feta amb la d'un solar de davant del mateix dibuix.
+
+Poble de Dolçor (poble/dolcor/*.webp): els vuit edificis, el que s'hi mou i el fons, del disseny de Canva «Recursos gràfics de Zero 2», pàgines 17 a 43 («art a» a «art za»),
+retallats amb scripts/art/talla-poble.py i les ordres de scripts/art/poble-dolcor.json. Les mides i els punts de gir són a docs/maqueta-poble/art/peces-dolcor.json;
+src/content/poble-dolcor-peces.ts se'n genera amb scripts/art/peces-ts.mjs (no s'edita a mà). Els originals són a art-font/poble/dolcor/ (fora de git); els dibuixos tal com surten de Canva, a art/.
+Des del 28/12/2026 els edificis fan el mateix que els d'Hortalia a cada nivell. El que ha canviat de mida o de lloc surt de dues carpetes d'art-font/poble/dolcor/, que no es poden
+esborrar ni moure: gran/ (la pàgina del poble, les del costat i el que es mou) i sortida-gran/dibuixos/ (cada edifici, cada munt i cada gràcia tot sol, amb la forma amb què es va pintar).
+La resta (vida, focs, núvols, safates, adorns, amics, el globus de viatge i el cofre obert) són els dibuixos d'abans, i només canvien de lloc o de `mida`.
+Mida nova, d'on surt: els nivells 2 i 3 repintats i el poble buit, de les pàgines 73, 74, 77 i 82 a 84 del disseny de Canva DAHev_oT7uk; el nivell 1 és el d'abans, més gros, i la Parada del globus,
+nova a tots tres. gran/eines/ ho munta (nivells_tres, fons_segona, gracies_gran, pagines_gran, llocs i viatge) i sortida-gran/eines/ ho deixa a punt de retallar (sols, gracies i config, que
+escriu el JSON a partir del d'abans, desat a sortida-gran/abans/). No cal tornar-les a passar per retallar. Si es tornen a passar les de gran/, uns quants píxels de les rodones surten diferents: el poble buit es va retocar després.
+Els dibuixos d'abans tampoc no es retallaven directament: les eines d'art-font/poble/dolcor/eines/ (l'ordre, a tot.sh) muntaven primer cada pàgina sencera a partir dels fulls de Canva. Els noms de fitxer de sota són d'aquelles eines.
+Fons (panorama, horitzo, cel, nuv-*, vent-*): camí, jardí i poble buit, de les pàgines 17 a 20; el cel net i el vent, de la 20, la 21 i la 23; els núvols, de la 25; el pont i la junta del camí, de la 25,
+la 26 i la 28; els quatre caminets del davant, de la 27 (camins.py, pagines.py, cels.py, pont.py, junta.py). No hi ha estels ni planeta. pont-barana és un tros del panorama.
+Edificis (pastisseria, piruletes, cavallets, castell, xocolata, galeta, fabrica i globus, -1, -2 i -3): el cos surt de fulls nets (pàgines 17, 18 i 27: nivells.py) i l'herba, l'ombra i el caminet
+de la porta, de les pàgines 29 a 32, pintats al lloc (munta_nivells.py). quiets.py en separa el que es mou, i fitxa_giren.py n'escriu les zones al JSON (es passa després de tot.sh).
+El que es mou: el disc de la piruleta (piruleta-N, pàgina 19), la bola de cotó de la màquina (coto-N, pàgina 22), els cavalls en dos grups (cavalls-N-a i -b) i el globus fermat (globus-fermat-N), de la 28;
+l'ombra del globus, de la 29 (ombra_globus.py), una per nivell: globus-fermat-ombra (nivell 1), globus-fermat-ombra-2 i -3.
+Els munts de cotó de sucre dels cinc racons amagats (bardissa-<edifici>) són de la pàgina 21 (munts.py); la safata de la collita, plena i buida (safata, safata-buida), de la 21 i la 22 (safates.py),
+i el cofre obert (cofre-obert; el tancat és pintat al panorama), també (pagines.py). El cel de la pàgina del camí s'iguala amb el del poble amb cel_cami.py.
+La vida, pintada en fulls de color pla i amb el fons tret amb Canva (pàgines 36 a 38), i les gràcies (<edifici>-N-gracia), fetes damunt de cada edifici ampliat ×3 (pàgines 33 a 35; les de la galeta, de la 39):
+separa_vida.py, gracies_lloc.py, gracies.py i fitxa_vida.py, que n'escriu les entrades al JSON. Els focs (foc-1 a -3) són de la pàgina 35, i les bombolles de la fàbrica (bombolla-1 a -6), de les 36 a 38.
+El que es mou als edificis (<edifici>-N-viu) és de les pàgines 40 a 43 (viu_lloc.py i viu.py); els ànecs, de la 40 (anecs.py); el ninot, de la 36, retallat amb la rodona de la finestra (ninot.py).
+El globus del viatge (globus-viatge-nN-aterrat), sense ningú a la cistella, és de la pàgina 52 de «Recursos gràfics de Zero 2» (fulls globus-viatge-sol-1, -2 i -3.png); la seva ombra
+(globus-viatge-ombra, una de sola, a la mida del nivell 2), de les pàgines 44 i 45. Els dos cops del balanceig que hi ha als mateixos fulls (-1 i -2) no surten al joc, que gronxa l'aterrat amb codi: retallats, són a art-font/poble/dolcor/prova-globus/.
+Els quinze adorns de Dolçor (adorn-*) són de les pàgines 49 i 51 del disseny «Recursos gràfics de Zero 2»: pintats sols i després damunt del poble al màxim (adorns_lloc.py, adorns_guia.py i adorns.py). On van ara ho diu l'`eix` de cada un al JSON.
+Els amics de Dolçor (nata, gomi, xoco, piru, nuvi i toffi) i la Nuri passejant (nuri), cada un amb quatre peces: -1 dret, -2 el pas, -3 el pas
+de l'altra cama i -s saludant. Pàgines 46 i 47 de «Recursos gràfics de Zero 2» (dolcor-amics-net-a i -b), pintats damunt del prat de Dolçor i
+sense fons (originals: art-font/amics/dolcor-poble-nous-a1…b4.png i dolcor-poble-nets-a/b.png). scripts/art/talla-amics-2.py --lloc dolcor en fa
+els fulls amics-nous-net-c/d/e/f.png, i talla-poble.py els retalla pels peus, amb la seva ombra.
+Retrats (amic-nata, -gomi, -xoco, -piru, -nuvi, -toffi.webp): pàgina 48 (dolcor-retrats-nets-1); els retalla talla-retrats.py --lloc dolcor.
+Per tornar-ho a retallar de zero: `python scripts/art/talla-poble.py scripts/art/poble-dolcor.json art-font/poble/dolcor node_modules/.tmp/poble-dolcor`,
+`python scripts/art/compara-poble.py node_modules/.tmp/poble-dolcor public/art/poble/dolcor` i, si les peces canvien, `node scripts/art/peces-ts.mjs node_modules/.tmp/poble-dolcor/peces.json src/content/poble-dolcor-peces.ts`.
+(El cofre-obert i el pont-barana són els d'abans: retallats de nou són iguals, tret del soroll de comprimir-los.)
+
+Poble del Mercadal (poble/mercadal/*.webp): els vuit edificis amb el que hi gira, el fons, les lones, la caixa i el cofre, del disseny de Canva DAHev_oT7uk («art Mercadal», pàgines 3 a 63),
+retallats amb scripts/art/talla-poble.py i les ordres de scripts/art/poble-mercadal.json. src/content/poble-mercadal-peces.ts se'n genera amb scripts/art/peces-ts.mjs (no s'edita a mà).
+Els originals són a art-font/poble/mercadal/ (fora de git): els dibuixos de la mida nova (edificis com els d'Hortalia a cada nivell, 28/12/2026). Són una còpia
+de gran/, on hi ha també els guions que els van muntar (gran/feina/; llegeixen l'art publicat d'abans, o sigui que no es poden repetir sobre el d'ara).
+El que hi havia abans, amb el seu JSON i les seves eines, és a abans-gran/. Els nuvols-*, caixes-net, cofre-obert i vida/ no han canviat.
+Fons (panorama, horitzo, cel, nuv-*, vent-*): el pati dels fruiters, el poble buit i el carrer del mercat; el cel net, el vent i els núvols, dels fitxers -cel, -mascara, -vent i nuvols-*.
+No hi ha estels ni planeta. «quiets», al fons del JSON, és un tros sobre el riu on el segon dibuix del vent hi té una altra boirina i no s'hi ha de moure res. pont-barana és un tros del panorama.
+Edificis (gerres, globus, fanalets, balanca, fruita, font, guardiola i gelateria, -1, -2 i -3) i el que hi gira (moneda, cucurutxo, plats, rams i fanalet).
+Cada edifici és l'edifici amb la seva base (flors, testos, pedres), sense terra: la rodona del solar és la del panorama. La silueta va al JSON com a polígon «treu»,
+que treu eines/silueta/gen.py de la transparència amb què es va pintar cada edifici (eines/silueta/siluetes/). El que gira surt de giren-{1,2,3}.png,
+amb les caixes i els punts de solts.json.
+Les lones dels cinc racons amagats (bardissa-<edifici>) són d'amagats.png; la caixa de la collita, plena i buida (caixa, caixa-buida), de caixes-net.png,
+i el cofre obert (cofre-obert; el tancat és pintat al panorama), de cofre-obert-gran.png (cofre-obert.png ampliat un 3,5 % amb eines/cofre-gran.py).
+La vida dels edificis (pardal, lloro, camaleo, libellula, gavina, rentador, cigonya, tortuga, molinet, mico, garsa, hamster, ratpenat, mussol, pao i cabreta),
+al doble de mida, surt de vida/*.png; l'ombra de les que toquen a terra la posa el retallador, i la libèl·lula passa abans per
+eines/vida/libellula.py (la vora més marcada). Les gràcies (<edifici>-<nivell>-gracia) surten dels fulls eines/gracia/g-<edifici>-<nivell>.png,
+que fa gracies_full.py amb les capes de capes/ (la cosa de cada gràcia, sola): les de fanalets, balanca i gelateria tapen senceres les peces que es mouen
+(amb el fons del joc), i la balança hi surt decantada. La de la gelateria no porta res de la balança (allà només hi ha el cucurutxo nou, més gros als nivells 2 i 3). Si es retallen de nou el panorama, els edificis o el que s'hi mou, cal tornar a passar gracies_full.py
+(abans, copiar les peces noves a public/art/poble/mercadal/ i el peces.json del retall a eines/gracia/) i retallar un altre cop.
+El que es mou sol a la fruita (el tendal), les gerres (el fil d'aigua) i la font (els rajos i les ones), <edifici>-<nivell>-viu, és el que canvia de n1|n2|n3.png a viu-1|2|3.png
+(els mateixos dibuixos amb els trossos repintats; les caixes, a viu.json). Els trossos surten dels dos fulls de viu/ (canva-1.png i canva-2.png), de la pàgina 4 «mercadal-viu» del disseny
+«Recursos gràfics de Zero 3» (DAHfIRDDu68). Les eines que els munten són a eines/viu/ (munta.py ho torna a fer tot). Si es repinten els edificis, s'han de tornar a fer.
+El carro de gelats (el transport: carro-viatge-n<1-3>-<1|2|c1|c2|d1|d2>, i carro-1|2|3, l'aparcat a la gelateria), de les pàgines «mercadal-carro-*» del disseny DAHev_oT7uk.
+Els dibuixos ×4 són a art-font/poble/mercadal/carro/ (les eines que els munten, a carro/eines/). Per retallar-los: carro/eines/retall_fulls.py fa els fulls de eines/retall-carro/fulls/ (mida d'escena,
+suavitzats 0,6 px), talla-poble.py en treu les 18 de viatge (es copien a eines/retall-carro/ amb el peces.json) i carro/eines/aparcat.py en fa els tres aparcats, que són el mirall exacte del perfil
+i entren al JSON com a «acceptada»: el retallador els copia de public/art/poble/mercadal/, amb la fitxa de docs/maqueta-poble/art/peces-mercadal.json. Si es refan, s'han de posar a tots dos llocs.
+La fitxa sencera, amb què compara-poble.py mira cada retall nou, és docs/maqueta-poble/art/peces-mercadal.json: una còpia del peces.json de l'última passada bona. Quan les peces canviïn (adorns, focs), s'hi copia el nou.
+Els amics (zuri, pruna, tupi, gota, lila, vani i duro; -1 dret, -2 i -3 els passos, -s saludant): pintats sobre l'empedrat i sense fons (art-font/amics/mercadal-poble-nets-a/b.png).
+`talla-amics-2.py --lloc mercadal` en fa els fulls art-font/poble/mercadal/amics-nous-net-c/d/e/f.png i talla-poble.py els retalla pels peus, amb la seva ombra.
+Retrats (amic-pruna, -tupi, -gota, -lila, -vani, -duro.webp): art-font/amics/mercadal-retrats-nets-1.png, amb `talla-retrats.py --lloc mercadal`. El d'en Zuri és el dels amfitrions.
+Els quinze adorns (adorn-*) i els tres focs de la festa (foc-1, -2, -3) són del disseny de Canva «Recursos gràfics de Zero 3» (DAHfIRDDu68): pàgina 1 «mercadal-adorns-1» (els dos fulls),
+2 «mercadal-adorns-ombra» i 3 «mercadal-focs». Els fulls que es retallen són a art-font/poble/mercadal/adorns/ (adorns-net-fruiters, -poble i -cami, amb l'ombra, i focs.png sobre negre;
+les eines que els munten, a adorns/eines/). talla-poble.py els treu amb poble-mercadal.json: els adorns, «croma» amb `net` («hub» és el punt de terra; als fulls dels fruiters i del camí,
+«eix» el porta a la pàgina del poble); els focs, tipus «llum», més comprimits (`desa`: 85 i, l'alfa, 70), que es pinten a un quart de la mida. El fanalet vola: el seu punt és el baix del dibuix.
+Per tornar-ho a retallar: `python scripts/art/talla-poble.py scripts/art/poble-mercadal.json art-font/poble/mercadal node_modules/.tmp/poble-mercadal` i `compara-poble.py node_modules/.tmp/poble-mercadal public/art/poble/mercadal`;
+si tot és com cal, es copien els .webp i `node scripts/art/peces-ts.mjs node_modules/.tmp/poble-mercadal/peces.json src/content/poble-mercadal-peces.ts`.
+
+Retrats dels amics (amic-<id>.webp, 360 px d'alt, fons transparent; 25/12/2026): els vuit amfitrions (pip, nuri, bop, lua, tix, momo, zuri, kiki),
+l'Ombri i els sis amics nous d'Hortalia (bufi, pom, tito, garba, pisto, bresca) surten de quatre fulls fets amb Canva a partir del full d'estil
+(pàgina 96, «amics-full-estil-1») i posats sense fons a la pàgina 97 («amics-retrats-nets-1»). Els retalla scripts/art/talla-retrats.py
+(original a art-font/amics/retrats-nets-1.png). Els sis vells conserven color i ulls, perquè hi han jocs que hi classifiquen.
+
+Peça de trencaclosques dels amics (peca.webp, plena i daurada; peca-buida.webp, el forat; 240 px d'alt): un sol dibuix de Canva amb les dues,
+sense fons (pàgina 98 del disseny de recursos; original a art-font/amics/peca-1.png).
+
